@@ -1,5 +1,37 @@
-controllers:
+nelmio_api_doc:
+    resource: routes/nelmio_api_doc.yaml
+
+api_public:
     resource:
-        path: ../src/Controller/
-        namespace: App\Controller
+        path: ../src/Controller/Public/
+        namespace: App\Controller\Public
     type: attribute
+    prefix: /api
+
+api_user:
+    resource:
+        path: ../src/Controller/User/
+        namespace: App\Controller\User
+    type: attribute
+    prefix: /api
+
+api_employee:
+    resource:
+        path: ../src/Controller/Employee/
+        namespace: App\Controller\Employee
+    type: attribute
+    prefix: /api/employee
+
+api_manager:
+    resource:
+        path: ../src/Controller/Manager/
+        namespace: App\Controller\Manager
+    type: attribute
+    prefix: /api/manager
+
+api_admin:
+    resource:
+        path: ../src/Controller/Admin/
+        namespace: App\Controller\Admin
+    type: attribute
+    prefix: /api/admin

@@ -1,0 +1,42 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: ReservationFlow API
+            description: REST API for the ReservationFlow application
+            version: 1.0.0
+        components:
+            securitySchemes:
+                BearerAuth:
+                    type: http
+                    scheme: bearer
+                    bearerFormat: JWT
+        security:
+            - BearerAuth: []
+        paths:
+            /api/login:
+                post:
+                    tags: [Auth]
+                    summary: Obtain a JWT token
+                    security: []
+                    requestBody:
+                        required: true
+                        content:
+                            application/json:
+                                schema:
+                                    required: [email, password]
+                                    properties:
+                                        email:
+                                            type: string
+                                            format: email
+                                            example: admin@example.com
+                                        password:
+                                            type: string
+                                            example: secret123
+                    responses:
+                        '200':
+                            description: JWT token returned
+                        '401':
+                            description: Invalid credentials
+    areas:
+        path_patterns:
+            - ^/api(?!/doc)

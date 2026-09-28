@@ -1,0 +1,39 @@
+security:
+    password_hashers:
+        App\Entity\User:
+            algorithm: auto
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    role_hierarchy:
+        ROLE_EMPLOYEE: ROLE_USER
+        ROLE_MANAGER:  ROLE_EMPLOYEE
+        ROLE_ADMIN:    ROLE_MANAGER
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        api:
+            pattern: ^/api
+            stateless: true
+            json_login:
+                check_path: /api/login
+                username_path: email
+                password_path: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+            jwt: ~
+
+    access_control:
+        - { path: ^/api/login,       roles: PUBLIC_ACCESS }
+        - { path: ^/api/register,    roles: PUBLIC_ACCESS }
+        - { path: ^/api/doc,         roles: PUBLIC_ACCESS }
+        - { path: ^/api/admin,       roles: ROLE_ADMIN }
+        - { path: ^/api/manager,     roles: ROLE_MANAGER }
+        - { path: ^/api/employee,    roles: ROLE_EMPLOYEE }
+        - { path: ^/api,             roles: IS_AUTHENTICATED_FULLY }
