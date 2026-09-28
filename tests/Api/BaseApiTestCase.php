@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Entity\Category;
+use App\Entity\Equipment;
 use App\Entity\User;
 use App\Enum\UserRole;
 use Doctrine\ORM\EntityManagerInterface;
@@ -21,7 +23,7 @@ abstract class BaseApiTestCase extends WebTestCase
         $this->client = static::createClient();
         $this->em     = static::getContainer()->get(EntityManagerInterface::class);
 
-        $this->em->getConnection()->executeStatement('TRUNCATE "user" RESTART IDENTITY CASCADE');
+        $this->em->getConnection()->executeStatement('TRUNCATE "user", equipment, category RESTART IDENTITY CASCADE');
     }
 
     protected function createUser(string $email, string $password, UserRole $role = UserRole::USER, ?User $supervisor = null): User
@@ -68,6 +70,42 @@ abstract class BaseApiTestCase extends WebTestCase
         $this->createUser($email, $password, $role, $supervisor);
 
         return $this->getToken($email, $password);
+    }
+
+    protected function createCategory(string $name): Category
+    {
+        $category = new Category();
+        $category->setName($name);
+        $this->em->persist($category);
+        $this->em->flush();
+
+        return $category;
+    }
+
+    /**
+     * @param list<Category> $categories
+     */
+    protected function createEquipment(
+        string $name,
+        string $producer,
+        string $productionDate,
+        string $serialNumber,
+        bool $active = true,
+        array $categories = [],
+    ): Equipment {
+        $equipment = new Equipment();
+        $equipment->setName($name);
+        $equipment->setProducer($producer);
+        $equipment->setProductionDate(new \DateTimeImmutable($productionDate));
+        $equipment->setSerialNumber($serialNumber);
+        $equipment->setActive($active);
+        foreach ($categories as $category) {
+            $equipment->addCategory($category);
+        }
+        $this->em->persist($equipment);
+        $this->em->flush();
+
+        return $equipment;
     }
 
     /**
