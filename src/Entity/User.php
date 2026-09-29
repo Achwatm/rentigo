@@ -25,6 +25,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 50, enumType: UserRole::class)]
     private UserRole $role = UserRole::USER;
 
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $name = null;
+
     #[ORM\Column]
     private string $password = '';
 
@@ -35,6 +38,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(?string $name): static
+    {
+        $this->name = $name;
+
+        return $this;
     }
 
     public function getEmail(): string

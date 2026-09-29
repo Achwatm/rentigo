@@ -32,6 +32,7 @@ class UserCreationService
         string $password,
         UserRole $role,
         ?User $supervisor = null,
+        ?string $name = null,
     ): User {
         if (!\filter_var($email, \FILTER_VALIDATE_EMAIL)) {
             throw new InvalidUserDataException('Invalid email format.');
@@ -49,6 +50,7 @@ class UserCreationService
         $user->setEmail($email);
         $user->setRole($role);
         $user->setPassword($this->hasher->hashPassword($user, $password));
+        $user->setName($name);
 
         if ($supervisor !== null) {
             $user->setSupervisor($supervisor);
