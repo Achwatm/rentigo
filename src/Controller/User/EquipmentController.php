@@ -102,6 +102,7 @@ class EquipmentController extends AbstractController
                 static fn($c): array => ['id' => $c->getId(), 'name' => $c->getName()],
                 $e->getCategories()->toArray(),
             ),
+            'imagePath'      => $e->getImagePath(),
         ];
     }
 }

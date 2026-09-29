@@ -33,6 +33,9 @@ class Equipment
     #[ORM\Column]
     private bool $active = true;
 
+    #[ORM\Column(length: 512, nullable: true)]
+    private ?string $imagePath = null;
+
     /** @var Collection<int, Category> */
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'equipment')]
     #[ORM\JoinTable(name: 'equipment_category')]
@@ -127,6 +130,18 @@ class Equipment
     public function removeCategory(Category $category): static
     {
         $this->categories->removeElement($category);
+
+        return $this;
+    }
+
+    public function getImagePath(): ?string
+    {
+        return $this->imagePath;
+    }
+
+    public function setImagePath(?string $imagePath): static
+    {
+        $this->imagePath = $imagePath;
 
         return $this;
     }

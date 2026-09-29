@@ -49,6 +49,7 @@ class EquipmentControllerTest extends BaseApiTestCase
         $this->assertSame('SN-001', $data['items'][0]['serialNumber']);
         $this->assertTrue($data['items'][0]['active']);
         $this->assertCount(1, $data['items'][0]['categories']);
+        $this->assertArrayHasKey('imagePath', $data['items'][0]);
     }
 
     public function testUserCanGetEquipment(): void
