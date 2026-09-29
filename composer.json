@@ -1,4 +1,6 @@
 {
+    "name": "rentigo/rentigo",
+    "description": "Rentigo — equipment rental management application",
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",

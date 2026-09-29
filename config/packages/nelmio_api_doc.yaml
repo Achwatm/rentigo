@@ -1,8 +1,8 @@
 nelmio_api_doc:
     documentation:
         info:
-            title: ReservationFlow API
-            description: REST API for the ReservationFlow application
+            title: Rentigo API
+            description: REST API for the Rentigo application
             version: 1.0.0
         components:
             securitySchemes:
