@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: rentigo-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/prod/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/doc
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: APP_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rentigo-db
+          property: connectionString
+      # Set in the dashboard. The keypair itself is added as secret files
+      # jwt_private.pem and jwt_public.pem (see README).
+      - key: JWT_PASSPHRASE
+        sync: false
+      - key: CORS_ALLOW_ORIGIN
+        sync: false
+
+databases:
+  - name: rentigo-db
+    plan: free
+    databaseName: rentigo
+    user: app
+    postgresMajorVersion: "17"
