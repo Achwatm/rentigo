@@ -11,20 +11,12 @@ services:
         value: prod
       - key: APP_SECRET
         generateValue: true
+      # Supabase → Connect → Session pooler (IPv4, port 5432), with ?sslmode=require
       - key: DATABASE_URL
-        fromDatabase:
-          name: rentigo-db
-          property: connectionString
+        sync: false
       # Set in the dashboard. The keypair itself is added as secret files
       # jwt_private.pem and jwt_public.pem (see README).
       - key: JWT_PASSPHRASE
         sync: false
       - key: CORS_ALLOW_ORIGIN
         sync: false
-
-databases:
-  - name: rentigo-db
-    plan: free
-    databaseName: rentigo
-    user: app
-    postgresMajorVersion: "17"

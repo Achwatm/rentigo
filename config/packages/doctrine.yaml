@@ -1,6 +1,8 @@
 doctrine:
     dbal:
-        url: '%env(resolve:DATABASE_URL)%'
+        url: '%env(DATABASE_URL)%'
+        # Fallback when the URL has no ?serverVersion= (e.g. Supabase connection strings)
+        server_version: '15'
 
     orm:
         auto_generate_proxy_classes: true
