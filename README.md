@@ -94,3 +94,39 @@ make test       # run test suite
 make phpstan    # static analysis (level 6)
 make sh         # shell inside php container
 ```
+
+## Deploy to Render
+
+Render does not run docker compose, so production uses a single-container image
+(`docker/prod/Dockerfile`, Apache + mod_php) defined in `render.yaml`.
+The database is hosted on Supabase.
+
+1. Push the repository to GitHub.
+2. In Supabase: **Connect → Session pooler** and copy the URI. Use the session
+   pooler (port 5432): the direct connection is IPv6-only, which Render cannot
+   reach, and the transaction pooler (6543) breaks prepared statements.
+   URL-encode special characters in the password and append `?sslmode=require`:
+   ```
+   postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+   ```
+3. In Render: **New → Blueprint**, select the repository. When prompted, set
+   `DATABASE_URL` (above), `JWT_PASSPHRASE`, `JWT_PRIVATE_KEY_BASE64`,
+   `JWT_PUBLIC_KEY_BASE64` and `CORS_ALLOW_ORIGIN`
+   (e.g. `^https://your-frontend\.example$`).
+4. Generate a keypair locally with that passphrase and base64-encode it:
+   ```bash
+   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 \
+     -aes256 -pass pass:YOUR_PASSPHRASE -out jwt_private.pem
+   openssl pkey -in jwt_private.pem -passin pass:YOUR_PASSPHRASE -pubout -out jwt_public.pem
+   base64 -i jwt_private.pem | tr -d '\n' | pbcopy   # paste as JWT_PRIVATE_KEY_BASE64
+   base64 -i jwt_public.pem  | tr -d '\n' | pbcopy   # paste as JWT_PUBLIC_KEY_BASE64
+   rm jwt_private.pem jwt_public.pem
+   ```
+   On startup the container writes them to `config/jwt/` and verifies the
+   keypair against `JWT_PASSPHRASE`; the deploy fails with a clear message if
+   anything is wrong.
+5. Deploy. Migrations run automatically on container start.
+
+Uploaded equipment images are stored on the container filesystem, which Render
+resets on every deploy/restart unless a persistent disk (paid plans) is mounted
+at `/var/www/public/equipment`.

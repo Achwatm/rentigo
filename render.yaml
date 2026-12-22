@@ -14,9 +14,12 @@ services:
       # Supabase → Connect → Session pooler (IPv4, port 5432), with ?sslmode=require
       - key: DATABASE_URL
         sync: false
-      # Set in the dashboard. The keypair itself is added as secret files
-      # jwt_private.pem and jwt_public.pem (see README).
+      # JWT keypair as base64-encoded PEM (see README)
       - key: JWT_PASSPHRASE
+        sync: false
+      - key: JWT_PRIVATE_KEY_BASE64
+        sync: false
+      - key: JWT_PUBLIC_KEY_BASE64
         sync: false
       - key: CORS_ALLOW_ORIGIN
         sync: false
