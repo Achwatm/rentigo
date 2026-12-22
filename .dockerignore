@@ -3,3 +3,8 @@ var/
 .git/
 .env.local
 .env.*.local
+.env
+.env.dev
+config/jwt/*.pem
+public/bundles/
+public/equipment/
