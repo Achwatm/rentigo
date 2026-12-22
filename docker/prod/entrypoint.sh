@@ -2,6 +2,12 @@
 set -e
 
 if [ "$1" = 'apache2-foreground' ]; then
+    # Without this, Symfony silently falls back to the docker compose default from .env.dist
+    if [ -z "$DATABASE_URL" ]; then
+        echo 'DATABASE_URL is not set. Add it in Render → Environment.' >&2
+        exit 1
+    fi
+
     # JWT keys are provided as Render secret files; copy them where Lexik expects
     # them so they are readable by www-data regardless of the mount's permissions.
     if [ -f /etc/secrets/jwt_private.pem ] && [ -f /etc/secrets/jwt_public.pem ]; then
